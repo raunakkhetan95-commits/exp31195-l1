@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exp 31195 L1 metrics</title>
+<meta name="claude:search" content="A one-page experiment read for the Brand Offers entry widget placed above the parallel feeds, test against control. It shows lift tiles, Mall and platform funnels, property funnel, widget and entry-door tables, price and cluster lift bars, and the daily property selection with its Mall order contribution. Looks like a printed metrics report with numbered tables and simple bar charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e3e5ea,#262b35);--soft:light-dark(#f5f6f8,#171b22);--up:light-dark(#0b4f8a,#6fa8e0);--down:light-dark(#c1121f,#f07178);--bar:light-dark(#0b4f8a,#5e95cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.2vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:0;background:var(--soft)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:600;margin:0 0 14px}
+.lede{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:62ch;margin:0 0 14px}
+.sub,.note,small{color:var(--mute);font-size:14px}
+h2{font-size:clamp(21px,2.4vw,26px);line-height:1.15;font-weight:600;margin:0 0 6px}
+h3{font-size:18px;font-weight:600;margin:0 0 4px}
+p.note{margin:0 0 16px;max-width:75ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.tile{background:var(--bg);padding:16px 16px 14px}
+.tag{font-size:13px;color:var(--mute)}
+.tl{font-size:15px;font-weight:600;margin:2px 0 6px;min-height:2.6em;line-height:1.3}
+.big{font-size:clamp(28px,3.4vw,38px);font-weight:600;line-height:1.05}
+.up{color:var(--up)}.down{color:var(--down)}
+.cmp{font-size:13px;color:var(--mute);margin-top:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mute);font-size:13px;vertical-align:bottom}
+tr.ctl td{color:var(--mute)}
+tr.lift td{font-weight:600}
+td.ind{padding-left:26px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(22px,4vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.steps div{background:var(--bg);padding:14px}
+.steps b{display:block;font-size:26px;font-weight:600}
+.bars{display:grid;gap:6px;margin-top:8px}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.trk{position:relative;height:18px}
+.trk i{position:absolute;top:0;bottom:0;background:var(--bar)}
+.trk i.neg{background:var(--down)}
+.trk .axis{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums}
+.share{display:inline-block;height:8px;background:var(--bar);vertical-align:middle;margin-right:6px}
+svg text{fill:var(--mute);font:12px Literata,Georgia,serif}
+#oc{width:100%;height:240px;display:block}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details ul{margin:6px 0 0;padding-left:20px;max-width:80ch}
+details li{margin-bottom:6px;font-size:15px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>Brand Offers - Demand Property L1 Metrics</h1>
+<p class="lede">The entry widget above PF lifts Mall orders per DAU by <b class="up">+1.6%</b> and N2M users placing a Mall order by <b class="up">+2.2%</b>, while platform orders (-0.1%) and platform GMV (-0.1%) per DAU stay flat.</p>
+<p class="sub">Exp 31195 · test (audience 185163, entry widget above PF, pricing config_b) vs control (185162, no entry point, config_c) · 11-15 Dec 2026 · lifts per DAU · directional, no significance test yet</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Is the property working, and at what cost?</h2>
+<p class="note">Test vs control, per DAU. Mall metrics are the outcome; platform orders and GMV are guardrails.</p>
+<div class="tiles" id="kpi"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Property visitor (pVi) funnel, test</h2>
+<p class="note">Only test has the property, so there is no control here. O/V and pO/pVi count orders placed inside the property; Mall O/pVi counts property visitors' Mall orders from anywhere in the app.</p>
+<div class="scroll"><table id="pvi"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Platform funnel</h2>
+<p class="note">All catalogs, per DAU.</p>
+<div class="scroll"><table id="plat"></table></div>
+</div>
+<div>
+<h2>Property scale, test</h2>
+<p class="note">pVi = test user-days with at least one view on the property.</p>
+<div class="tiles" id="scale" style="margin-top:0"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Mall funnel</h2>
+<p class="note">Mall catalogs, all origins: from users who viewed any Mall catalog to Mall orders. Test views per Mall viewer are up 5.1%; conversion per view is down 2.7%.</p>
+<div class="scroll"><table id="mall"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Property funnel, test</h2>
+<p class="note">pVi/DAU → V/pVi → C/V → O/C. Every order in this funnel is placed inside the property. Property visitors also place Mall orders elsewhere in the app: 3.57% Mall orders per pVi, against 0.63% inside the property.</p>
+<div class="steps" id="pfun"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Fixed widgets on the property</h2>
+<p class="note">Widget CTR for headliners and feed = user-days that clicked a catalog there ÷ pVi user-days; for stores and Cat-Nav = user-days that viewed that surface ÷ pVi user-days. Headliner views are card impressions.</p>
+<div class="scroll"><table id="wid"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>How property visitors come in</h2>
+<p class="note">Page of the first property view of each pVi user-day. Category tiles on the entry widget land on their category page.</p>
+<div class="scroll"><table id="door"></table></div>
+</div>
+<div>
+<h2>Where property visitors order from</h2>
+<p class="note">All orders of pVi user-days that day, by the kind of catalog bought. Brand Offers covers a cluster when it has eligible catalogs in it.</p>
+<div class="scroll"><table id="where"></table></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Where the Mall lift comes from: price</h2>
+<p class="note">Mall orders, all origins, test vs control. The ₹200-299 bucket carries most of the added orders.</p>
+<div class="scroll"><table id="price"></table></div>
+</div>
+<div>
+<h2>Where the Mall lift comes from: product cluster</h2>
+<p class="note">Top 15 product clusters by control orders, all origins. Lift = test orders ÷ control orders - 1.</p>
+<div class="bars" id="clus"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Property selection on 15 Dec</h2>
+<p class="note">Eligible = catalogs flagged in that day's Brand Offers selection (property_flag in the 31195 scrap table). Mall OC and Plat OC = orders on eligible catalogs ÷ all Mall or platform orders that day, experiment users (control + test).</p>
+<div class="tiles" id="sel"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Mall OC of eligible catalogs, by day</h2>
+<p class="note">Mall OC peaked at 26.0% on 12 Dec and sat at 23.7% on 15 Dec, while the eligible count fell from 4,930 to 4,518.</p>
+<svg id="oc" role="img" aria-label="Mall OC of eligible catalogs by day, 11 to 15 Dec"></svg>
+</div>
+<div>
+<h2>Day-on-day selection</h2>
+<p class="note">Added and dropped against the previous day.</p>
+<div class="scroll"><table id="dod"></table></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Selection by product cluster</h2>
+<p class="note">Top 20 clusters by orders on eligible catalogs, 15 Dec. Mall catalogs = Mall catalogs viewed or ordered by experiment users that day.</p>
+<div class="scroll"><table id="sclus"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Is the selection being found? Test, 11-15 Dec</h2>
+<div class="tiles" id="found"></div>
+<details>
+<summary>Definitions</summary>
+<ul>
+<li>Source: scrap only, <code>property_exp31195_funnel_v3</code> and <code>exp31195_exposure_v3</code>, 11-15 Dec 2026. 16-17 Dec are left out; 10 Dec (launch day) is left out.</li>
+<li>DAU = app-opener user-days from the exposure table. Every funnel row is counted (same basis as the team tracker, which these numbers tie to).</li>
+<li>Mall = Mall-flagged catalogs, orders and GMV on Mall catalogs. Mall views = catalog views.</li>
+<li>pVi = a test user-day with at least one view on the property (headliner card impressions count). Property orders = Mall orders placed inside the property.</li>
+<li>Lift = test ÷ control - 1 on the per-DAU rate (on raw orders in the price and cluster sections; DAU differs by 0.07%).</li>
+<li>Control and test also differ in pricing config (config_c vs config_b), so the lift includes that.</li>
+<li>Where property visitors order: same-day orders, since the table has no order time.</li>
+</ul>
+</details>
+<p class="sub">Data as of 18 Dec 2026, from Trino.</p>
+</div></section>
+
+<script>
+{
+const f=(x,d=0)=>x.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(x,d=2)=>f(x,d)+'%';
+const lf=x=>(x>=0?'+':'')+f(x,1)+'%';
+const cls=x=>x>=0?'up':'down';
+const $=id=>document.getElementById(id);
+const tbl=(id,head,rows)=>{$(id).innerHTML='<thead><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>';};
+
+const kpi=[['Primary','Mall O/DAU',0.7183,0.7301,v=>pc(v,3)],['Primary','Mall GMV/DAU',1.9570,1.9784,v=>'₹'+f(v,2)],['Activation','N2M users placing a Mall order',0.3792,0.3875,v=>pc(v,3)],['Repeat','O2M users placing a Mall order',1.3763,1.3937,v=>pc(v,3)],['Guardrail','Platform O/DAU',12.7871,12.7717,v=>pc(v,2)],['Guardrail','Platform GMV/DAU',34.0476,34.0155,v=>'₹'+f(v,2)]];
+$('kpi').innerHTML=kpi.map(([t,n,c,te,fm])=>{const l=(te/c-1)*100;return `<div class="tile"><div class="tag">${t}</div><div class="tl">${n}</div><div class="big ${cls(l)}">${lf(l)}</div><div class="cmp">Test ${fm(te)} · Control ${fm(c)}</div></div>`}).join('');
+
+tbl('pvi',['Cohort','pVi/DAU (widget CTR)','V/pVi','O/V','Mall O/pVi (anywhere)','Property orders','pO/pVi (inside property)'],[`<tr><td>Test · entry widget above PF</td><td>1.38%</td><td>47.0</td><td>0.0134%</td><td>3.57%</td><td>3,316</td><td>0.63%</td></tr>`]);
+
+const plat=[['GMV/DAU',34.0476,34.0155,v=>'₹'+f(v,2)],['O/DAU',12.7871,12.7717,v=>pc(v,3)],['AOV',266.2852,266.3343,v=>'₹'+f(v,1)]];
+tbl('plat',['','Control','Test','Lift'],plat.map(([n,c,t,fm])=>{const l=(t/c-1)*100;return `<tr><td>${n}</td><td>${fm(c)}</td><td>${fm(t)}</td><td class="${cls(l)}"><b>${lf(l)}</b></td></tr>`}));
+
+const mall=[['Mall Vi/DAU',55.9311,55.5868,v=>pc(v,2)],['V/Vi',19.5211,20.5111,v=>f(v,1)],['C/V',2.6887,2.6681,v=>pc(v,2)],['O/C',2.4469,2.3999,v=>pc(v,2)],['O/V',0.0658,0.0640,v=>pc(v,4)],['O/Vi',1.2843,1.3134,v=>pc(v,2)],['Mall O/DAU',0.7183,0.7301,v=>pc(v,3)],['Mall GMV/DAU',1.9570,1.9784,v=>'₹'+f(v,2)],['Mall AOV',272.4388,270.9936,v=>'₹'+f(v,0)]];
+$('mall').innerHTML='<thead><tr><th>Cohort</th>'+mall.map(m=>`<th>${m[0]}</th>`).join('')+'</tr></thead><tbody>'
+ +'<tr class="lift"><td>Test vs control</td>'+mall.map(([,c,t])=>{const l=(t/c-1)*100;return `<td class="${cls(l)}">${lf(l)}</td>`}).join('')+'</tr>'
+ +'<tr class="ctl"><td>Control</td>'+mall.map(([,c,,fm])=>`<td>${fm(c)}</td>`).join('')+'</tr>'
+ +'<tr><td>Test</td>'+mall.map(([,,t,fm])=>`<td>${fm(t)}</td>`).join('')+'</tr></tbody>';
+
+const scale=[['Widget CTR (pVi-days ÷ DAU)','1.38%'],['Property visitors (pVi user-days)','5,26,538'],['Property orders','3,316'],['Property GMV','₹6,19,865'],['Property AOV','₹187'],['Property O/DAU (NSM)','0.0087%'],['Share of test Mall orders','1.19%']];
+$('scale').innerHTML=scale.map(([n,v])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div></div>`).join('');
+
+const pf=[['pVi/DAU · widget CTR','1.38%'],['V/pVi · views per visitor','47.0'],['C/V','1.65%'],['O/C','0.81%'],['O/V','0.0134%'],['pO/pVi · orders per visitor (inside property)','0.63%']];
+$('pfun').innerHTML=pf.map(([n,v])=>`<div><small>${n}</small><b>${v}</b></div>`).join('');
+
+const wid=[['Headliners',12.0988,8.98,2.0748,0.6461,0.0134,0.1109,584,0],['ASP stores (all)',7.7267,62.46,1.6987,0.8525,0.0145,0.0699,368,0],['Under 109 store',5.0059,43.72,1.7580,0.9083,0.0160,0.0349,184,1],['Under 129 store',3.2733,45.93,1.5825,0.7503,0.0119,0.0179,94,1],['Under 149 store',2.6534,42.76,1.7382,0.8668,0.0151,0.0171,90,1],['Cat-Nav',12.5106,36.60,2.4112,0.7929,0.0191,0.0876,461,0],['Feed',22.9898,32.99,1.4104,0.8739,0.0123,0.3614,1903,0]];
+tbl('wid',['Widget','Widget CTR','V/pVi','C/V','O/C','O/V','pO/pVi','Orders'],wid.map(w=>`<tr><td class="${w[8]?'ind':''}">${w[0]}</td><td>${pc(w[1],1)}</td><td>${f(w[2],1)}</td><td>${pc(w[3])}</td><td>${pc(w[4])}</td><td>${pc(w[5],4)}</td><td>${pc(w[6])}</td><td>${f(w[7])}</td></tr>`));
+
+const door=[['Main landing page',50.7449,0.4648],['Face wash tile',22.3653,0.6691],['Perfume tile',15.5803,1.1629],['Makeup tile (F+O)',7.8463,0.2929],['Bath & body tile (male)',1.7773,0.4702],['Category page via Cat-Nav',1.6833,0.6544]];
+tbl('door',['Door','% of pVi','pO/pVi'],door.map(d=>`<tr><td>${d[0]}</td><td><span class="share" style="width:${d[1]*1.2}px"></span>${pc(d[1],1)}</td><td>${pc(d[2])}</td></tr>`));
+
+const wh=[['Inside the property',3219],['BO-eligible catalog, bought outside the property',4477],['Mall catalog not in Brand Offers',11158],['Non-Mall catalog, in a cluster Brand Offers covers',30085],['Non-Mall catalog, in a cluster Brand Offers doesn\'t cover',88918]];
+const wt=wh.reduce((a,b)=>a+b[1],0);
+tbl('where',['What they bought','Orders','Share'],wh.map(w=>`<tr><td>${w[0]}</td><td>${f(w[1])}</td><td>${pc(w[1]/wt*100,1)}</td></tr>`));
+
+const price=[['Under 100',12741,12860,517],['100-199',89639,90426,1223],['200-299',86260,89810,1339],['300-499',60750,61260,215],['500+',23647,23334,22]];
+tbl('price',['Price bucket','Control orders','Test orders','Lift','Property orders'],price.map(p=>{const l=(p[2]/p[1]-1)*100;return `<tr><td>${p[0]}</td><td>${f(p[1])}</td><td>${f(p[2])}</td><td class="${cls(l)}"><b>${lf(l)}</b></td><td>${f(p[3])}</td></tr>`}));
+
+const cl=[['perfumes/deo',35630,37307],['face wash',29624,32068],['baby diapers',17858,17486],['baby care',14612,14630],['face cream',13899,13999],['bath & body',13271,13297],['Cluster not tagged',12429,12694],['lips-makeup',12228,12262],['face care',10114,10208],['faces-makeup',9637,9715],['body lotions',9566,9630],['sunscreen',8947,8991],['shampoo',8944,9085],['hair care',8426,8380],['feminine hygiene',7436,7523]].map(c=>[c[0],(c[2]/c[1]-1)*100]).sort((a,b)=>b[1]-a[1]);
+const mx=Math.max(...cl.map(c=>Math.abs(c[1]))),neg=Math.max(0,-Math.min(...cl.map(c=>c[1]))),z=neg/(mx+neg)*100;
+$('clus').innerHTML=cl.map(([n,l])=>{const w=Math.abs(l)/(mx+neg)*100;return `<div class="br"><span>${n}</span><span class="trk"><span class="axis" style="left:${z}%"></span><i class="${l<0?'neg':''}" style="left:${l<0?z-w:z}%;width:${w}%"></i></span><span class="v ${cls(l)}">${lf(l)}</span></div>`}).join('');
+
+const sel=[['Eligible catalogs','4,518','Added 226 · dropped 359 vs 14 Dec'],['Mall OC','23.69%','27,619 orders on eligible catalogs'],['Plat OC','1.32%','Share of all platform orders, experiment users'],['Eligible catalogs that sold at least one order','46.3%','2,093 catalogs sold on 15 Dec; the rest got no order that day']];
+$('sel').innerHTML=sel.map(([n,v,c])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div><div class="cmp">${c}</div></div>`).join('');
+
+const dod=[['2026-12-11',4711,null,null,23214,24.24,1.439],['2026-12-12',4930,598,379,25627,26.04,1.520],['2026-12-13',4853,173,250,30384,24.58,1.411],['2026-12-14',4651,186,388,26283,22.59,1.215],['2026-12-15',4518,226,359,27619,23.69,1.320]];
+tbl('dod',['Date','Eligible','Added','Dropped','Net','Orders on eligible','Mall OC','Plat OC'],dod.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${d[2]==null?'--':f(d[2])}</td><td>${d[3]==null?'--':f(d[3])}</td><td>${d[2]==null?'--':(d[2]-d[3]>0?'+':'')+f(d[2]-d[3])}</td><td>${f(d[4])}</td><td>${pc(d[5],1)}</td><td>${pc(d[6])}</td></tr>`));
+
+const sc=[['perfumes/deo',9390,747,14782,3469],['face wash',3824,399,12731,3350],['baby care',2538,254,6342,2798],['bath & body',2721,216,5589,2363],['face cream',3720,192,5967,1818],['baby diapers',2493,90,8420,1658],['body lotions',1586,202,4169,1461],['oral care',664,18,3221,1141],['shampoo',3003,266,3684,1013],['lips-makeup',4692,178,4802,827],['face care',3773,286,4093,771],['faces-makeup',4177,232,3930,729],['serums',1315,114,3053,645],['hair care',2776,102,3415,566],['sunscreen',1519,156,3827,546],['dry fruits & seeds',859,67,1301,471],['hair oil',1266,102,2127,458],['Cluster not tagged',54271,118,5415,456],['tea',240,27,709,427],['female hair removal',709,55,1944,393]];
+tbl('sclus',['Product cluster','Mall catalogs','Eligible catalogs','Mall orders','Orders on eligible','Eligible share'],sc.map(s=>`<tr><td>${s[0]}</td><td>${f(s[1])}</td><td>${f(s[2])}</td><td>${f(s[3])}</td><td>${f(s[4])}</td><td>${pc(s[4]/s[3]*100,1)}</td></tr>`));
+
+const fd=[['Catalogs viewed in the property','17,233',''],['Viewed catalogs that got an order','3.4%','587 catalogs'],['Property orders from the top 20 catalogs','40.5%','1,343 of 3,316'],['Property orders on headliner catalogs','32.8%','152 headliner catalogs']];
+$('found').innerHTML=fd.map(([n,v,c])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div><div class="cmp">${c}</div></div>`).join('');
+
+const svg=$('oc');
+const draw=()=>{const W=svg.clientWidth||600,H=240,L=44,R=40,T=24,B=30,lo=20,hi=28;
+ const x=i=>L+i*(W-L-R)/(dod.length-1),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ let g='';for(let v=lo;v<=hi;v+=2){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`}
+ const pts=dod.map((d,i)=>`${x(i)},${y(d[5])}`).join(' ');
+ g+=`<polyline points="${pts}" fill="none" stroke="var(--bar)" stroke-width="2.5"/>`;
+ dod.forEach((d,i)=>{g+=`<circle cx="${x(i)}" cy="${y(d[5])}" r="4" fill="var(--bar)"/><text x="${x(i)}" y="${y(d[5])-10}" text-anchor="middle" style="fill:var(--ink)">${f(d[5],1)}%</text><text x="${x(i)}" y="${H-8}" text-anchor="middle">${+d[0].slice(8)} Dec</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+</body>
+</html>
