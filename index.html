@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exp 31195 L1 metrics</title>
-<meta name="claude:search" content="A one-page experiment read for the Brand Offers entry widget placed above the parallel feeds, test against control. It shows lift tiles, Mall and platform funnels, property funnel, widget and entry-door tables, price and cluster lift bars, and the daily property selection with its Mall order contribution. Looks like a printed metrics report with numbered tables and simple bar charts.">
+<meta name="claude:search" content="A one-page experiment read for the Brand Offers entry widget placed above the parallel feeds, test against control, with a switch between two date windows. It shows lift tiles, Mall GMV and derived NMV contribution, Mall and platform funnels, property funnel, widget and entry-door tables, price and cluster lift bars, daily trend lines, and the daily property selection. Looks like a printed metrics report with numbered tables and simple charts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e3e5ea,#262b35);--soft:light-dark(#f5f6f8,#171b22);--up:light-dark(#0b4f8a,#6fa8e0);--down:light-dark(#c1121f,#f07178);--bar:light-dark(#0b4f8a,#5e95cc)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e3e5ea,#262b35);--soft:light-dark(#f5f6f8,#171b22);--up:light-dark(#0b4f8a,#6fa8e0);--down:light-dark(#c1121f,#f07178);--bar:light-dark(#0b4f8a,#5e95cc);--ctl:light-dark(#8a909c,#7d8596)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -20,8 +20,13 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:600;margin:0 0 
 .lede{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:62ch;margin:0 0 14px}
 .sub,.note,small{color:var(--mute);font-size:14px}
 h2{font-size:clamp(21px,2.4vw,26px);line-height:1.15;font-weight:600;margin:0 0 6px}
-h3{font-size:18px;font-weight:600;margin:0 0 4px}
+h3{font-size:16px;font-weight:600;margin:0 0 4px}
 p.note{margin:0 0 16px;max-width:75ch}
+.win{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.win span{font-size:14px;color:var(--mute);margin-right:4px}
+.win button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.win button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.win button:focus-visible{outline:2px solid var(--up);outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
 .tile{background:var(--bg);padding:16px 16px 14px}
 .tag{font-size:13px;color:var(--mute)}
@@ -38,6 +43,7 @@ tr.ctl td{color:var(--mute)}
 tr.lift td{font-weight:600}
 td.ind{padding-left:26px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(22px,4vw,56px)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px);margin-top:22px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .steps div{background:var(--bg);padding:14px}
 .steps b{display:block;font-size:26px;font-weight:600}
@@ -50,7 +56,9 @@ td.ind{padding-left:26px}
 .br .v{text-align:right;font-variant-numeric:tabular-nums}
 .share{display:inline-block;height:8px;background:var(--bar);vertical-align:middle;margin-right:6px}
 svg text{fill:var(--mute);font:12px Literata,Georgia,serif}
-#oc{width:100%;height:240px;display:block}
+svg.ch{width:100%;height:220px;display:block}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:4px 0 0}
+.key i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
 details{margin-top:8px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details ul{margin:6px 0 0;padding-left:20px;max-width:80ch}
@@ -62,14 +70,28 @@ details li{margin-bottom:6px;font-size:15px}
 
 <header class="band"><div class="wrap">
 <h1>Brand Offers - Demand Property L1 Metrics</h1>
-<p class="lede">The entry widget above PF lifts Mall orders per DAU by <b class="up">+1.6%</b> and N2M users placing a Mall order by <b class="up">+2.2%</b>, while platform orders (-0.1%) and platform GMV (-0.1%) per DAU stay flat.</p>
-<p class="sub">Exp 31195 · test (audience 185163, entry widget above PF, pricing config_b) vs control (185162, no entry point, config_c) · 11-15 Dec 2026 · lifts per DAU · directional, no significance test yet</p>
+<p class="lede" id="lede"></p>
+<p class="sub">Exp 31195 · test (audience 185163, entry widget above PF, pricing config_b) vs control (185162, no entry point, config_c) · <span id="wlab"></span> · lifts per DAU · directional, no significance test yet</p>
+<div class="win" role="group" aria-label="Date window"><span>Window</span><button id="w2" type="button">11-19 Dec, without 16-17 (7 days)</button><button id="w1" type="button">11-15 Dec (5 days)</button></div>
+<p class="sub" style="margin:10px 0 0">16-17 Dec are left out of every block. 20 Dec is not loaded in the source tables yet (latest day: 19 Dec).</p>
 </div></header>
 
 <section class="band"><div class="wrap">
 <h2>Is the property working, and at what cost?</h2>
 <p class="note">Test vs control, per DAU. Mall metrics are the outcome; platform orders and GMV are guardrails.</p>
 <div class="tiles" id="kpi"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Mall GMVc and derived NMVc</h2>
+<p class="note">GMVc = Mall GMV ÷ platform GMV of experiment users. Derived NMVc = derived Mall NMV ÷ derived platform NMV. Every day here is inside the 21-day projection window, so NMV is projected from GMV, not actual (rule in Definitions).</p>
+<div class="scroll"><table id="nmvc"></table></div>
+<div class="three">
+<div><h3>GMVc by day</h3><svg class="ch" id="chG" role="img" aria-label="GMVc by day, control and test"></svg></div>
+<div><h3>Derived NMVc by day</h3><svg class="ch" id="chN" role="img" aria-label="Derived NMVc by day, control and test"></svg></div>
+<div><h3>Mall O/DAU by day</h3><svg class="ch" id="chO" role="img" aria-label="Mall orders per DAU by day, control and test"></svg></div>
+</div>
+<p class="key"><span><i style="background:var(--ctl)"></i>Control</span><span><i style="background:var(--bar)"></i>Test</span><span>Gap = 16-17 Dec, not included</span></p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -93,13 +115,13 @@ details li{margin-bottom:6px;font-size:15px}
 
 <section class="band"><div class="wrap">
 <h2>Mall funnel</h2>
-<p class="note">Mall catalogs, all origins: from users who viewed any Mall catalog to Mall orders. Test views per Mall viewer are up 5.1%; conversion per view is down 2.7%.</p>
+<p class="note" id="mallnote">Mall catalogs, all origins: from users who viewed any Mall catalog to Mall orders.</p>
 <div class="scroll"><table id="mall"></table></div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>Property funnel, test</h2>
-<p class="note">pVi/DAU → V/pVi → C/V → O/C. Every order in this funnel is placed inside the property. Property visitors also place Mall orders elsewhere in the app: 3.57% Mall orders per pVi, against 0.63% inside the property.</p>
+<p class="note" id="pfnote"></p>
 <div class="steps" id="pfun"></div>
 </div></section>
 
@@ -125,126 +147,200 @@ details li{margin-bottom:6px;font-size:15px}
 <section class="band"><div class="wrap two">
 <div>
 <h2>Where the Mall lift comes from: price</h2>
-<p class="note">Mall orders, all origins, test vs control. The ₹200-299 bucket carries most of the added orders.</p>
+<p class="note">Mall orders, all origins, test vs control, by order value.</p>
 <div class="scroll"><table id="price"></table></div>
 </div>
 <div>
 <h2>Where the Mall lift comes from: product cluster</h2>
-<p class="note">Top 15 product clusters by control orders, all origins. Lift = test orders ÷ control orders - 1.</p>
+<p class="note">Top 15 product clusters by control orders (11-15 Dec), all origins. Lift = test orders ÷ control orders - 1.</p>
 <div class="bars" id="clus"></div>
 </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Property selection on 15 Dec</h2>
-<p class="note">Eligible = catalogs flagged in that day's Brand Offers selection (property_flag in the 31195 scrap table). Mall OC and Plat OC = orders on eligible catalogs ÷ all Mall or platform orders that day, experiment users (control + test).</p>
+<h2>Property selection on 19 Dec</h2>
+<p class="note">Eligible = catalogs flagged in that day's Brand Offers selection (property_flag in the 31195 scrap table). Mall OC = Mall orders on eligible catalogs ÷ all Mall orders that day; Plat OC = orders on eligible catalogs ÷ all platform orders that day; experiment users (control + test). Selection is a daily read, so the window switch does not change this block.</p>
 <div class="tiles" id="sel"></div>
 </div></section>
 
 <section class="band"><div class="wrap two">
 <div>
 <h2>Mall OC of eligible catalogs, by day</h2>
-<p class="note">Mall OC peaked at 26.0% on 12 Dec and sat at 23.7% on 15 Dec, while the eligible count fell from 4,930 to 4,518.</p>
-<svg id="oc" role="img" aria-label="Mall OC of eligible catalogs by day, 11 to 15 Dec"></svg>
+<p class="note">Mall OC moved between 22.5% and 26.0%; 19 Dec is at 24.6% on the highest eligible count of the period (4,834).</p>
+<svg class="ch" id="oc" role="img" aria-label="Mall OC of eligible catalogs by day"></svg>
 </div>
 <div>
 <h2>Day-on-day selection</h2>
-<p class="note">Added and dropped against the previous day.</p>
+<p class="note">Added and dropped against the previous day in the table; 18 Dec is compared with 15 Dec.</p>
 <div class="scroll"><table id="dod"></table></div>
 </div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>Selection by product cluster</h2>
-<p class="note">Top 20 clusters by orders on eligible catalogs, 15 Dec. Mall catalogs = Mall catalogs viewed or ordered by experiment users that day.</p>
+<p class="note">Top 20 clusters by Mall orders on eligible catalogs, 19 Dec. Mall catalogs = Mall catalogs viewed or ordered by experiment users that day.</p>
 <div class="scroll"><table id="sclus"></table></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Is the selection being found? Test, 11-15 Dec</h2>
+<h2>Is the selection being found? Test, <span id="fwin"></span></h2>
 <div class="tiles" id="found"></div>
 <details>
 <summary>Definitions</summary>
 <ul>
-<li>Source: scrap only, <code>property_exp31195_funnel_v3</code> and <code>exp31195_exposure_v3</code>, 11-15 Dec 2026. 16-17 Dec are left out; 10 Dec (launch day) is left out.</li>
-<li>DAU = app-opener user-days from the exposure table. Every funnel row is counted (same basis as the team tracker, which these numbers tie to).</li>
-<li>Mall = Mall-flagged catalogs, orders and GMV on Mall catalogs. Mall views = catalog views.</li>
+<li>Source: scrap only, <code>property_exp31195_funnel_v3</code> and <code>exp31195_exposure_v3</code>. Days: 11-15 and 18-19 Dec 2026. 16-17 Dec are left out; 10 Dec (launch day) is left out; 20 Dec is not loaded yet.</li>
+<li>DAU = app-opener user-days from the exposure table. Every funnel row is counted (same basis as the team tracker, which the 11-15 Dec numbers tie to).</li>
+<li>Mall = Mall-flagged catalogs (mall_flag in the scrap table); orders and GMV on Mall catalogs. Mall views = catalog views.</li>
 <li>pVi = a test user-day with at least one view on the property (headliner card impressions count). Property orders = Mall orders placed inside the property.</li>
-<li>Lift = test ÷ control - 1 on the per-DAU rate (on raw orders in the price and cluster sections; DAU differs by 0.07%).</li>
+<li>Lift = test ÷ control - 1 on the per-DAU rate (on raw orders in the price and cluster sections; DAU differs by under 0.1%). GMVc and derived NMVc deltas are in pp.</li>
+<li>GMVc = Mall GMV ÷ platform GMV, experiment users, scrap table. 11-14 Dec ties to the earlier read from order_master_bi: control 5.755%, test 5.812%, +0.057pp.</li>
+<li>Derived NMVc = (Mall GMV × Mall NMV/GMV of that day) ÷ (platform GMV × platform NMV/GMV). Ratios follow the team's 21-day projection rule (Mall Genie view mall_order_master_store, pulled 21 Dec 2026): platform NMV/GMV = 0.618529 for every projected day; Mall NMV/GMV per day = the view's projected Mall NMV ÷ Mall GMV on is_new_mall_flag = 1, all Meesho orders, built from product, then supplier, then Mall super-portfolio ratios (0.659 to 0.664). The same ratios apply to both arms, so a difference in return mix between arms is not captured. Numbers will move when the ratios refresh, and from 2 Jan 2027 11 Dec switches to actual NMV.</li>
 <li>Control and test also differ in pricing config (config_c vs config_b), so the lift includes that.</li>
 <li>Where property visitors order: same-day orders, since the table has no order time.</li>
 </ul>
 </details>
-<p class="sub">Data as of 18 Dec 2026, from Trino.</p>
+<p class="sub">Data as of 21 Dec 2026, from Trino (scrap tables) and Genie (NMV ratios).</p>
 </div></section>
 
 <script>
 {
+const DAYS=['2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15','2026-12-18','2026-12-19'];
+const WIN={w1:{days:DAYS.slice(0,5),label:'11-15 Dec 2026 (5 days)'},w2:{days:DAYS,label:'11-19 Dec 2026 without 16-17 Dec (7 days)'}};
+// raw daily counts per arm: dt, cohort, dau, o, g, vi, mcv, mcl, mo, mg, n2m, n2mo, o2m, o2mo, pvi, pv, pcl, po, pg, pvimo
+const K='dau o g vi mcv mcl mo mg n2m n2mo o2m o2mo pvi pv pcl po pg pvimo'.split(' ');
+const D1=[
+['2026-12-11','control',6289998,807673,213873676,3544538,68550442,1870272,47636,12832821,4259066,16636,1749410,25245,0,0,0,0,0,0],
+['2026-12-11','test',6294796,807600,213752101,3523682,71974286,1943321,48116,12971194,4260755,16885,1749848,25224,87247,4508480,76020,558,101147,3331],
+['2026-12-12','control',6699120,842968,223797411,3784737,75107222,2029081,48738,13080615,4534962,17173,1851705,25684,0,0,0,0,0,0],
+['2026-12-12','test',6702782,843960,223919754,3763051,78461882,2101242,49661,13278991,4536258,17615,1851627,25966,100015,4507991,72931,598,110621,3490],
+['2026-12-13','control',8106811,1079147,287457614,4585161,92078378,2483702,61304,16577401,5501222,22327,2209869,31496,0,0,0,0,0,0],
+['2026-12-13','test',8110820,1077031,287453060,4561699,96290192,2573309,62328,16754664,5502553,22690,2208770,32159,118278,5636416,92972,778,143696,4385],
+['2026-12-14','control',8965618,1083633,289491421,4894686,93445467,2457930,57737,15895782,6153707,20850,2360428,30064,0,0,0,0,0,0],
+['2026-12-14','test',8971506,1082493,289373112,4865028,97362237,2547176,58602,15952341,6158573,21408,2357442,30272,116116,5308114,87213,695,132656,3819],
+['2026-12-15','control',7949456,1047090,279564571,4450832,85836078,2317512,57622,15999255,5327533,20753,2180321,29986,0,0,0,0,0,0],
+['2026-12-15','test',7956826,1046870,279341556,4429938,89586421,2405973,58983,16295018,5330608,21344,2181774,30621,104882,4788546,80331,687,131745,3795],
+['2026-12-18','control',9679022,1230161,329308996,5362918,101847903,2735430,67150,18651137,6510099,24541,2628693,34753,0,0,0,0,0,0],
+['2026-12-18','test',9681300,1225949,328817225,5336042,105988390,2822831,67688,18762593,6508401,24780,2627027,35012,124944,5728376,93179,743,134799,4213],
+['2026-12-19','control',9823626,1219386,326458811,5398400,103031801,2798581,68339,18692820,6611761,24833,2647226,35371,0,0,0,0,0,0],
+['2026-12-19','test',9821536,1223279,328237343,5365340,107517671,2904075,69911,19087740,6607793,25431,2643952,36007,127916,5774981,96348,841,151334,4654]];
+// widgets and doors, test property rows: dt, key, viewer user-days, clicker user-days, views, clicks, orders
+const D2=[["2026-12-11","CN",11908,5442,462755,10819,81],["2026-12-11","D1",44395,44395,0,0,219],["2026-12-11","D2",19852,19852,0,0,132],["2026-12-11","D3",13355,13355,0,0,163],["2026-12-11","D4",6518,6518,0,0,14],["2026-12-11","D5",1525,1525,0,0,9],["2026-12-11","D6",1602,1602,0,0,14],["2026-12-11","F",78919,21805,2766185,39619,320],["2026-12-11","H",81647,11429,756362,16537,94],["2026-12-11","S",7811,3742,523178,9045,63],["2026-12-11","S109",5197,2183,232449,4254,28],["2026-12-11","S129",3480,1385,173804,2773,16],["2026-12-11","S149",2622,1002,116925,2018,19],["2026-12-12","CN",11860,5254,433805,10268,94],["2026-12-12","D1",50170,50170,0,0,203],["2026-12-12","D2",22754,22754,0,0,143],["2026-12-12","D3",15531,15531,0,0,192],["2026-12-12","D4",8223,8223,0,0,19],["2026-12-12","D5",1880,1880,0,0,4],["2026-12-12","D6",1450,1450,0,0,14],["2026-12-12","D7",7,7,0,0,0],["2026-12-12","F",88855,21664,2785578,38456,341],["2026-12-12","H",92574,11735,846781,16508,104],["2026-12-12","S",7144,3212,441827,7699,59],["2026-12-12","S109",4593,1877,208460,3846,34],["2026-12-12","S129",2984,1061,133349,2107,13],["2026-12-12","S149",2427,909,100018,1746,12],["2026-12-13","CN",15294,6928,571413,13789,107],["2026-12-13","D1",60237,60237,0,0,302],["2026-12-13","D2",26499,26499,0,0,186],["2026-12-13","D3",18530,18530,0,0,214],["2026-12-13","D4",9106,9106,0,0,35],["2026-12-13","D5",1963,1963,0,0,10],["2026-12-13","D6",1939,1939,0,0,8],["2026-12-13","D7",4,4,0,0,0],["2026-12-13","F",105736,26776,3446819,47652,421],["2026-12-13","H",109297,14728,998811,20887,142],["2026-12-13","S",9440,4335,619373,10644,108],["2026-12-13","S109",6166,2498,295633,5164,60],["2026-12-13","S129",4038,1532,183002,3077,25],["2026-12-13","S149",3316,1201,140738,2403,23],["2026-12-14","CN",14141,6220,499997,12295,98],["2026-12-14","D1",58956,58956,0,0,255],["2026-12-14","D2",25576,25576,0,0,171],["2026-12-14","D3",18272,18272,0,0,199],["2026-12-14","D4",9156,9156,0,0,25],["2026-12-14","D5",2091,2091,0,0,13],["2026-12-14","D6",2063,2063,0,0,8],["2026-12-14","D7",2,2,0,0,0],["2026-12-14","F",102458,26207,3369745,47029,387],["2026-12-14","H",106127,13735,930633,19376,130],["2026-12-14","S",8753,3706,507739,8513,80],["2026-12-14","S109",5592,2065,217129,3853,39],["2026-12-14","S129",3595,1306,161095,2460,20],["2026-12-14","S149",2992,1089,129515,2200,21],["2026-12-15","CN",12670,5599,443264,10968,81],["2026-12-15","D1",53433,53433,0,0,263],["2026-12-15","D2",23081,23081,0,0,156],["2026-12-15","D3",16348,16348,0,0,186],["2026-12-15","D4",8311,8311,0,0,28],["2026-12-15","D5",1899,1899,0,0,8],["2026-12-15","D6",1809,1809,0,0,14],["2026-12-15","D7",1,1,0,0,0],["2026-12-15","F",92048,24598,3072024,45012,434],["2026-12-15","H",95513,12078,824093,17083,114],["2026-12-15","S",7536,3233,449165,7268,58],["2026-12-15","S109",4810,1693,198631,3141,23],["2026-12-15","S129",3138,1125,140385,2111,20],["2026-12-15","S149",2614,1026,110149,2016,15],["2026-12-18","CN",15567,6795,538932,13108,101],["2026-12-18","D1",62499,62499,0,0,285],["2026-12-18","D2",27730,27730,0,0,146],["2026-12-18","D3",20093,20093,0,0,216],["2026-12-18","D4",9886,9886,0,0,28],["2026-12-18","D5",2225,2225,0,0,10],["2026-12-18","D6",2506,2506,0,0,14],["2026-12-18","D7",5,5,0,0,0],["2026-12-18","F",109680,28866,3692941,52486,473],["2026-12-18","H",114223,13972,969517,19339,95],["2026-12-18","S",8847,3786,526986,8246,74],["2026-12-18","S109",5560,1963,232186,3563,29],["2026-12-18","S129",3777,1370,171860,2563,29],["2026-12-18","S149",2917,1106,122940,2120,16],["2026-12-19","CN",15495,6843,525067,13126,113],["2026-12-19","D1",63570,63570,0,0,320],["2026-12-19","D2",28561,28561,0,0,171],["2026-12-19","D3",20672,20672,0,0,239],["2026-12-19","D4",10235,10235,0,0,52],["2026-12-19","D5",2326,2326,0,0,8],["2026-12-19","D6",2548,2548,0,0,11],["2026-12-19","D7",4,4,0,0,0],["2026-12-19","F",112127,30207,3750797,54708,529],["2026-12-19","H",116657,14212,980709,19588,104],["2026-12-19","S",8584,3805,518408,8926,95],["2026-12-19","S109",5479,2087,241900,4049,37],["2026-12-19","S129",3510,1303,160808,2558,35],["2026-12-19","S149",2894,1099,115700,2319,23]];
+// where (W, test), price (P) and cluster (C): dt, section, label, cohort, orders, property orders
+const D3=[["2026-12-11","C","Cluster not tagged","control",2086,0],["2026-12-11","C","Cluster not tagged","test",2067,1],["2026-12-11","C","baby care","control",2536,0],["2026-12-11","C","baby care","test",2590,22],["2026-12-11","C","baby diapers","control",2889,0],["2026-12-11","C","baby diapers","test",2853,3],["2026-12-11","C","bath & body","control",2311,0],["2026-12-11","C","bath & body","test",2352,34],["2026-12-11","C","body lotions","control",1839,0],["2026-12-11","C","body lotions","test",1853,15],["2026-12-11","C","face care","control",1865,0],["2026-12-11","C","face care","test",1833,23],["2026-12-11","C","face cream","control",2468,0],["2026-12-11","C","face cream","test",2458,20],["2026-12-11","C","face wash","control",5245,0],["2026-12-11","C","face wash","test",5528,121],["2026-12-11","C","faces-makeup","control",1710,0],["2026-12-11","C","faces-makeup","test",1731,7],["2026-12-11","C","feminine hygiene","control",1370,0],["2026-12-11","C","feminine hygiene","test",1275,7],["2026-12-11","C","hair care","control",1441,0],["2026-12-11","C","hair care","test",1374,3],["2026-12-11","C","lips-makeup","control",2124,0],["2026-12-11","C","lips-makeup","test",2169,17],["2026-12-11","C","perfumes/deo","control",5881,0],["2026-12-11","C","perfumes/deo","test",6271,218],["2026-12-11","C","shampoo","control",1574,0],["2026-12-11","C","shampoo","test",1612,5],["2026-12-11","C","sunscreen","control",1650,0],["2026-12-11","C","sunscreen","test",1565,3],["2026-12-12","C","Cluster not tagged","control",2161,0],["2026-12-12","C","Cluster not tagged","test",2187,0],["2026-12-12","C","baby care","control",2684,0],["2026-12-12","C","baby care","test",2602,8],["2026-12-12","C","baby diapers","control",3089,0],["2026-12-12","C","baby diapers","test",3004,1],["2026-12-12","C","bath & body","control",2403,0],["2026-12-12","C","bath & body","test",2425,26],["2026-12-12","C","body lotions","control",1608,0],["2026-12-12","C","body lotions","test",1714,12],["2026-12-12","C","face care","control",1874,0],["2026-12-12","C","face care","test",1821,15],["2026-12-12","C","face cream","control",2441,0],["2026-12-12","C","face cream","test",2489,10],["2026-12-12","C","face wash","control",5354,0],["2026-12-12","C","face wash","test",5861,160],["2026-12-12","C","faces-makeup","control",1808,0],["2026-12-12","C","faces-makeup","test",1848,10],["2026-12-12","C","feminine hygiene","control",1318,0],["2026-12-12","C","feminine hygiene","test",1385,8],["2026-12-12","C","hair care","control",1542,0],["2026-12-12","C","hair care","test",1568,12],["2026-12-12","C","lips-makeup","control",2269,0],["2026-12-12","C","lips-makeup","test",2421,12],["2026-12-12","C","perfumes/deo","control",6554,0],["2026-12-12","C","perfumes/deo","test",6674,257],["2026-12-12","C","shampoo","control",1535,0],["2026-12-12","C","shampoo","test",1556,7],["2026-12-12","C","sunscreen","control",1622,0],["2026-12-12","C","sunscreen","test",1614,6],["2026-12-13","C","Cluster not tagged","control",2824,0],["2026-12-13","C","Cluster not tagged","test",2837,2],["2026-12-13","C","baby care","control",3109,0],["2026-12-13","C","baby care","test",3090,17],["2026-12-13","C","baby diapers","control",3684,0],["2026-12-13","C","baby diapers","test",3667,3],["2026-12-13","C","bath & body","control",3081,0],["2026-12-13","C","bath & body","test",2987,34],["2026-12-13","C","body lotions","control",1993,0],["2026-12-13","C","body lotions","test",2084,5],["2026-12-13","C","face care","control",2248,0],["2026-12-13","C","face care","test",2288,26],["2026-12-13","C","face cream","control",3142,0],["2026-12-13","C","face cream","test",3229,19],["2026-12-13","C","face wash","control",6684,0],["2026-12-13","C","face wash","test",7417,235],["2026-12-13","C","faces-makeup","control",2245,0],["2026-12-13","C","faces-makeup","test",2298,14],["2026-12-13","C","feminine hygiene","control",1602,0],["2026-12-13","C","feminine hygiene","test",1657,10],["2026-12-13","C","hair care","control",2061,0],["2026-12-13","C","hair care","test",1947,20],["2026-12-13","C","lips-makeup","control",2908,0],["2026-12-13","C","lips-makeup","test",2884,22],["2026-12-13","C","perfumes/deo","control",8282,0],["2026-12-13","C","perfumes/deo","test",8734,297],["2026-12-13","C","shampoo","control",2144,0],["2026-12-13","C","shampoo","test",2115,15],["2026-12-13","C","sunscreen","control",2027,0],["2026-12-13","C","sunscreen","test",2017,2],["2026-12-14","C","Cluster not tagged","control",2750,0],["2026-12-14","C","Cluster not tagged","test",2796,3],["2026-12-14","C","baby care","control",3177,0],["2026-12-14","C","baby care","test",3112,12],["2026-12-14","C","baby diapers","control",3913,0],["2026-12-14","C","baby diapers","test",3825,5],["2026-12-14","C","bath & body","control",2694,0],["2026-12-14","C","bath & body","test",2726,32],["2026-12-14","C","body lotions","control",2024,0],["2026-12-14","C","body lotions","test",1912,9],["2026-12-14","C","face care","control",2119,0],["2026-12-14","C","face care","test",2181,41],["2026-12-14","C","face cream","control",2918,0],["2026-12-14","C","face cream","test",2786,18],["2026-12-14","C","face wash","control",6203,0],["2026-12-14","C","face wash","test",6669,166],["2026-12-14","C","faces-makeup","control",1899,0],["2026-12-14","C","faces-makeup","test",1883,16],["2026-12-14","C","feminine hygiene","control",1555,0],["2026-12-14","C","feminine hygiene","test",1615,8],["2026-12-14","C","hair care","control",1691,0],["2026-12-14","C","hair care","test",1767,15],["2026-12-14","C","lips-makeup","control",2480,0],["2026-12-14","C","lips-makeup","test",2433,15],["2026-12-14","C","perfumes/deo","control",7639,0],["2026-12-14","C","perfumes/deo","test",8120,254],["2026-12-14","C","shampoo","control",1849,0],["2026-12-14","C","shampoo","test",1960,18],["2026-12-14","C","sunscreen","control",1792,0],["2026-12-14","C","sunscreen","test",1824,1],["2026-12-15","C","Cluster not tagged","control",2608,0],["2026-12-15","C","Cluster not tagged","test",2807,5],["2026-12-15","C","baby care","control",3106,0],["2026-12-15","C","baby care","test",3236,16],["2026-12-15","C","baby diapers","control",4283,0],["2026-12-15","C","baby diapers","test",4137,4],["2026-12-15","C","bath & body","control",2782,0],["2026-12-15","C","bath & body","test",2807,25],["2026-12-15","C","body lotions","control",2102,0],["2026-12-15","C","body lotions","test",2067,7],["2026-12-15","C","face care","control",2008,0],["2026-12-15","C","face care","test",2085,26],["2026-12-15","C","face cream","control",2930,0],["2026-12-15","C","face cream","test",3037,20],["2026-12-15","C","face wash","control",6138,0],["2026-12-15","C","face wash","test",6593,161],["2026-12-15","C","faces-makeup","control",1975,0],["2026-12-15","C","faces-makeup","test",1955,6],["2026-12-15","C","feminine hygiene","control",1591,0],["2026-12-15","C","feminine hygiene","test",1591,9],["2026-12-15","C","hair care","control",1691,0],["2026-12-15","C","hair care","test",1724,18],["2026-12-15","C","lips-makeup","control",2447,0],["2026-12-15","C","lips-makeup","test",2355,30],["2026-12-15","C","perfumes/deo","control",7274,0],["2026-12-15","C","perfumes/deo","test",7508,237],["2026-12-15","C","shampoo","control",1842,0],["2026-12-15","C","shampoo","test",1842,3],["2026-12-15","C","sunscreen","control",1856,0],["2026-12-15","C","sunscreen","test",1971,3],["2026-12-18","C","Cluster not tagged","control",3097,0],["2026-12-18","C","Cluster not tagged","test",3247,6],["2026-12-18","C","baby care","control",3684,0],["2026-12-18","C","baby care","test",3618,15],["2026-12-18","C","baby diapers","control",4932,0],["2026-12-18","C","baby diapers","test",4874,4],["2026-12-18","C","bath & body","control",2897,0],["2026-12-18","C","bath & body","test",2855,28],["2026-12-18","C","body lotions","control",2480,0],["2026-12-18","C","body lotions","test",2524,15],["2026-12-18","C","face care","control",2482,0],["2026-12-18","C","face care","test",2459,17],["2026-12-18","C","face cream","control",3368,0],["2026-12-18","C","face cream","test",3297,13],["2026-12-18","C","face wash","control",7213,0],["2026-12-18","C","face wash","test",7690,147],["2026-12-18","C","faces-makeup","control",2199,0],["2026-12-18","C","faces-makeup","test",2100,14],["2026-12-18","C","feminine hygiene","control",1682,0],["2026-12-18","C","feminine hygiene","test",1718,10],["2026-12-18","C","hair care","control",1992,0],["2026-12-18","C","hair care","test",2056,28],["2026-12-18","C","lips-makeup","control",2826,0],["2026-12-18","C","lips-makeup","test",3035,27],["2026-12-18","C","perfumes/deo","control",8563,0],["2026-12-18","C","perfumes/deo","test",8670,292],["2026-12-18","C","shampoo","control",2273,0],["2026-12-18","C","shampoo","test",2184,11],["2026-12-18","C","sunscreen","control",2237,0],["2026-12-18","C","sunscreen","test",2233,3],["2026-12-19","C","Cluster not tagged","control",3081,0],["2026-12-19","C","Cluster not tagged","test",3128,11],["2026-12-19","C","baby care","control",3679,0],["2026-12-19","C","baby care","test",3742,25],["2026-12-19","C","baby diapers","control",4901,0],["2026-12-19","C","baby diapers","test",4891,4],["2026-12-19","C","bath & body","control",2844,0],["2026-12-19","C","bath & body","test",2915,27],["2026-12-19","C","body lotions","control",2900,0],["2026-12-19","C","body lotions","test",3029,8],["2026-12-19","C","face care","control",2705,0],["2026-12-19","C","face care","test",2663,36],["2026-12-19","C","face cream","control",3404,0],["2026-12-19","C","face cream","test",3527,14],["2026-12-19","C","face wash","control",7741,0],["2026-12-19","C","face wash","test",8031,169],["2026-12-19","C","faces-makeup","control",2288,0],["2026-12-19","C","faces-makeup","test",2407,22],["2026-12-19","C","feminine hygiene","control",1842,0],["2026-12-19","C","feminine hygiene","test",1702,18],["2026-12-19","C","hair care","control",2071,0],["2026-12-19","C","hair care","test",2021,21],["2026-12-19","C","lips-makeup","control",2933,0],["2026-12-19","C","lips-makeup","test",3117,30],["2026-12-19","C","perfumes/deo","control",8614,0],["2026-12-19","C","perfumes/deo","test",8979,328],["2026-12-19","C","shampoo","control",2137,0],["2026-12-19","C","shampoo","test",2206,6],["2026-12-19","C","sunscreen","control",2388,0],["2026-12-19","C","sunscreen","test",2406,5],["2026-12-11","P","1","control",2253,0],["2026-12-11","P","1","test",2153,92],["2026-12-11","P","2","control",16106,0],["2026-12-11","P","2","test",16332,219],["2026-12-11","P","3","control",15067,0],["2026-12-11","P","3","test",15316,203],["2026-12-11","P","4","control",10241,0],["2026-12-11","P","4","test",10329,42],["2026-12-11","P","5","control",3969,0],["2026-12-11","P","5","test",3986,2],["2026-12-12","P","1","control",2465,0],["2026-12-12","P","1","test",2431,100],["2026-12-12","P","2","control",16496,0],["2026-12-12","P","2","test",16724,212],["2026-12-12","P","3","control",15158,0],["2026-12-12","P","3","test",15889,246],["2026-12-12","P","4","control",10496,0],["2026-12-12","P","4","test",10563,37],["2026-12-12","P","5","control",4123,0],["2026-12-12","P","5","test",4054,3],["2026-12-13","P","1","control",2969,0],["2026-12-13","P","1","test",2957,138],["2026-12-13","P","2","control",20253,0],["2026-12-13","P","2","test",20410,281],["2026-12-13","P","3","control",19524,0],["2026-12-13","P","3","test",20344,305],["2026-12-13","P","4","control",13391,0],["2026-12-13","P","4","test",13593,46],["2026-12-13","P","5","control",5167,0],["2026-12-13","P","5","test",5024,8],["2026-12-14","P","1","control",2627,0],["2026-12-14","P","1","test",2796,107],["2026-12-14","P","2","control",18480,0],["2026-12-14","P","2","test",18468,231],["2026-12-14","P","3","control",18349,0],["2026-12-14","P","3","test",19095,314],["2026-12-14","P","4","control",13167,0],["2026-12-14","P","4","test",13274,37],["2026-12-14","P","5","control",5114,0],["2026-12-14","P","5","test",4969,6],["2026-12-15","P","1","control",2427,0],["2026-12-15","P","1","test",2523,80],["2026-12-15","P","2","control",18304,0],["2026-12-15","P","2","test",18492,280],["2026-12-15","P","3","control",18162,0],["2026-12-15","P","3","test",19166,271],["2026-12-15","P","4","control",13455,0],["2026-12-15","P","4","test",13501,53],["2026-12-15","P","5","control",5274,0],["2026-12-15","P","5","test",5301,3],["2026-12-18","P","1","control",2545,0],["2026-12-18","P","1","test",2600,124],["2026-12-18","P","2","control",21909,0],["2026-12-18","P","2","test",21921,320],["2026-12-18","P","3","control",20994,0],["2026-12-18","P","3","test",21474,253],["2026-12-18","P","4","control",15344,0],["2026-12-18","P","4","test",15416,40],["2026-12-18","P","5","control",6358,0],["2026-12-18","P","5","test",6277,6],["2026-12-19","P","1","control",2763,0],["2026-12-19","P","1","test",2834,164],["2026-12-19","P","2","control",22806,0],["2026-12-19","P","2","test",23302,322],["2026-12-19","P","3","control",21550,0],["2026-12-19","P","3","test",22195,304],["2026-12-19","P","4","control",15156,0],["2026-12-19","P","4","test",15418,44],["2026-12-19","P","5","control",6064,0],["2026-12-19","P","5","test",6162,7],["2026-12-11","W","1","test",553,0],["2026-12-11","W","2","test",827,0],["2026-12-11","W","3","test",1954,0],["2026-12-11","W","4","test",5126,0],["2026-12-11","W","5","test",14643,0],["2026-12-12","W","1","test",580,0],["2026-12-12","W","2","test",908,0],["2026-12-12","W","3","test",2010,0],["2026-12-12","W","4","test",5512,0],["2026-12-12","W","5","test",16559,0],["2026-12-13","W","1","test",758,0],["2026-12-13","W","2","test",1072,0],["2026-12-13","W","3","test",2563,0],["2026-12-13","W","4","test",7019,0],["2026-12-13","W","5","test",20973,0],["2026-12-14","W","1","test",673,0],["2026-12-14","W","2","test",793,0],["2026-12-14","W","3","test",2361,0],["2026-12-14","W","4","test",6513,0],["2026-12-14","W","5","test",19029,0],["2026-12-15","W","1","test",655,0],["2026-12-15","W","2","test",877,0],["2026-12-15","W","3","test",2270,0],["2026-12-15","W","4","test",5915,0],["2026-12-15","W","5","test",17714,0],["2026-12-18","W","1","test",701,0],["2026-12-18","W","2","test",931,0],["2026-12-18","W","3","test",2593,0],["2026-12-18","W","4","test",6855,0],["2026-12-18","W","5","test",20514,0],["2026-12-19","W","1","test",806,0],["2026-12-19","W","2","test",1112,0],["2026-12-19","W","3","test",2749,0],["2026-12-19","W","4","test",7152,0],["2026-12-19","W","5","test",20803,0]]
+;
+// platform-wide NMV inputs from the Mall Genie view (pulled 21 Dec): dt, Mall GMV (is_new_mall_flag=1), projected Mall NMV
+const NB=0.618529;
+const MR={'2026-12-11':[141188877.00003,93423421.41942008],'2026-12-12':[137385755.00002,90837816.87697208],'2026-12-13':[144721145.00007,95869863.49897595],'2026-12-14':[137234468.00003,90374228.15606497],'2026-12-15':[136262981.00005,90077433.5976607],'2026-12-18':[134581261.00013,88710064.83027953],'2026-12-19':[135993491.00016,89951031.60934533]};
+const rM=d=>MR[d][1]/MR[d][0];
+// selection by day: dt, eligible, added, dropped, Mall orders on eligible, orders on eligible, Mall orders, platform orders, eligible that sold
+const SEL=[['2026-12-11',4711,null,null,23214,23247,95752,1615273,2034],['2026-12-12',4930,598,379,25627,25643,98399,1686928,2220],['2026-12-13',4853,173,250,30384,30424,123632,2156178,2316],['2026-12-14',4651,186,388,26283,26313,116339,2166126,2186],['2026-12-15',4518,226,359,27619,27639,116605,2093960,2093],['2026-12-18',4560,381,339,30343,30362,134838,2456110,2271],['2026-12-19',4834,464,190,34011,34040,138250,2442665,2437]];
+const SC=[['perfumes/deo',9668,807,17593,5872],['face wash',3897,429,15772,4223],['baby care',2564,262,7421,3310],['body lotions',1625,220,5929,2612],['baby diapers',2492,101,9792,1958],['bath & body',2764,222,5759,1654],['face cream',3777,199,6931,1419],['faces-makeup',4254,265,4695,1336],['shampoo',3135,280,4343,1255],['serums',1357,116,4068,1074],['lips-makeup',4753,182,6050,992],['face care',3951,306,5368,969],['sunscreen',1559,167,4794,897],['hair care',2869,109,4092,859],['female hair removal',713,61,2237,667],['Cluster not tagged',55488,126,6209,662],['feminine hygiene',1952,140,3544,659],['dry fruits & seeds',873,77,1506,571],['hair oil',1310,113,2329,443],['tea',241,34,683,354]];
+// found: catalogs viewed, catalogs with an order, property orders, top-20 catalog orders, headliner catalogs, orders on headliner catalogs
+const FOUND={w1:[17233,587,3316,1343,152,1105],w2:[18803,746,4900,1894,156,1539]};
+
 const f=(x,d=0)=>x.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=(x,d=2)=>f(x,d)+'%';
 const lf=x=>(x>=0?'+':'')+f(x,1)+'%';
+const pp=x=>(x>=0?'+':'')+f(x,3)+'pp';
 const cls=x=>x>=0?'up':'down';
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tbl=(id,head,rows)=>{$(id).innerHTML='<thead><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>';};
+const dl=d=>+d.slice(8)+' Dec';
 
-const kpi=[['Primary','Mall O/DAU',0.7183,0.7301,v=>pc(v,3)],['Primary','Mall GMV/DAU',1.9570,1.9784,v=>'₹'+f(v,2)],['Activation','N2M users placing a Mall order',0.3792,0.3875,v=>pc(v,3)],['Repeat','O2M users placing a Mall order',1.3763,1.3937,v=>pc(v,3)],['Guardrail','Platform O/DAU',12.7871,12.7717,v=>pc(v,2)],['Guardrail','Platform GMV/DAU',34.0476,34.0155,v=>'₹'+f(v,2)]];
-$('kpi').innerHTML=kpi.map(([t,n,c,te,fm])=>{const l=(te/c-1)*100;return `<div class="tile"><div class="tag">${t}</div><div class="tl">${n}</div><div class="big ${cls(l)}">${lf(l)}</div><div class="cmp">Test ${fm(te)} · Control ${fm(c)}</div></div>`}).join('');
+const agg=(days,coh)=>{const a={};K.forEach(k=>a[k]=0);let nm=0,np=0;D1.filter(r=>r[1]===coh&&days.includes(r[0])).forEach(r=>{K.forEach((k,i)=>a[k]+=r[i+2]);nm+=r[9]*rM(r[0]);np+=r[4]*NB;});a.nm=nm;a.np=np;return a;};
+const day=(d,coh)=>agg([d],coh);
 
-tbl('pvi',['Cohort','pVi/DAU (widget CTR)','V/pVi','O/V','Mall O/pVi (anywhere)','Property orders','pO/pVi (inside property)'],[`<tr><td>Test · entry widget above PF</td><td>1.38%</td><td>47.0</td><td>0.0134%</td><td>3.57%</td><td>3,316</td><td>0.63%</td></tr>`]);
+function render(w){
+ const days=WIN[w].days,C=agg(days,'control'),T=agg(days,'test');
+ $('wlab').textContent=WIN[w].label;$('fwin').textContent=WIN[w].label;
+ ['w1','w2'].forEach(k=>$(k).setAttribute('aria-pressed',k===w));
+ const L=(fn)=>(fn(T)/fn(C)-1)*100;
+ const mo=a=>a.mo/a.dau,n2=a=>a.n2mo/a.n2m,po=a=>a.o/a.dau,pg=a=>a.g/a.dau;
+ const pt=x=>x>=0?'+'+f(x,1)+'%':f(x,1)+'%';
+ $('lede').innerHTML=`The entry widget above PF lifts Mall orders per DAU by <b class="${cls(L(mo))}">${lf(L(mo))}</b> and N2M users placing a Mall order by <b class="${cls(L(n2))}">${lf(L(n2))}</b>, while platform orders (${pt(L(po))}) and platform GMV (${pt(L(pg))}) per DAU stay flat.`;
 
-const plat=[['GMV/DAU',34.0476,34.0155,v=>'₹'+f(v,2)],['O/DAU',12.7871,12.7717,v=>pc(v,3)],['AOV',266.2852,266.3343,v=>'₹'+f(v,1)]];
-tbl('plat',['','Control','Test','Lift'],plat.map(([n,c,t,fm])=>{const l=(t/c-1)*100;return `<tr><td>${n}</td><td>${fm(c)}</td><td>${fm(t)}</td><td class="${cls(l)}"><b>${lf(l)}</b></td></tr>`}));
+ const kpi=[['Primary','Mall O/DAU',a=>a.mo/a.dau*100,v=>pc(v,3)],['Primary','Mall GMV/DAU',a=>a.mg/a.dau,v=>'₹'+f(v,2)],['Activation','N2M users placing a Mall order',a=>a.n2mo/a.n2m*100,v=>pc(v,3)],['Repeat','O2M users placing a Mall order',a=>a.o2mo/a.o2m*100,v=>pc(v,3)],['Guardrail','Platform O/DAU',a=>a.o/a.dau*100,v=>pc(v,2)],['Guardrail','Platform GMV/DAU',a=>a.g/a.dau,v=>'₹'+f(v,2)]];
+ $('kpi').innerHTML=kpi.map(([t,n,fn,fm])=>{const c=fn(C),te=fn(T),l=(te/c-1)*100;return `<div class="tile"><div class="tag">${t}</div><div class="tl">${n}</div><div class="big ${cls(l)}">${lf(l)}</div><div class="cmp">Test ${fm(te)} · Control ${fm(c)}</div></div>`}).join('');
 
-const mall=[['Mall Vi/DAU',55.9311,55.5868,v=>pc(v,2)],['V/Vi',19.5211,20.5111,v=>f(v,1)],['C/V',2.6887,2.6681,v=>pc(v,2)],['O/C',2.4469,2.3999,v=>pc(v,2)],['O/V',0.0658,0.0640,v=>pc(v,4)],['O/Vi',1.2843,1.3134,v=>pc(v,2)],['Mall O/DAU',0.7183,0.7301,v=>pc(v,3)],['Mall GMV/DAU',1.9570,1.9784,v=>'₹'+f(v,2)],['Mall AOV',272.4388,270.9936,v=>'₹'+f(v,0)]];
-$('mall').innerHTML='<thead><tr><th>Cohort</th>'+mall.map(m=>`<th>${m[0]}</th>`).join('')+'</tr></thead><tbody>'
- +'<tr class="lift"><td>Test vs control</td>'+mall.map(([,c,t])=>{const l=(t/c-1)*100;return `<td class="${cls(l)}">${lf(l)}</td>`}).join('')+'</tr>'
- +'<tr class="ctl"><td>Control</td>'+mall.map(([,c,,fm])=>`<td>${fm(c)}</td>`).join('')+'</tr>'
- +'<tr><td>Test</td>'+mall.map(([,,t,fm])=>`<td>${fm(t)}</td>`).join('')+'</tr></tbody>';
+ const gc=a=>a.mg/a.g*100,nc=a=>a.nm/a.np*100;
+ tbl('nmvc',['Metric','Control','Test','Test - control','Base'],[['GMVc',gc,'Mall GMV ÷ platform GMV'],['Derived NMVc',nc,'Derived Mall NMV ÷ derived platform NMV']].map(([n,fn,b])=>{const c=fn(C),t=fn(T),d=t-c;return `<tr><td>${n}</td><td>${pc(c,3)}</td><td>${pc(t,3)}</td><td class="${cls(d)}"><b>${pp(d)}</b></td><td style="white-space:normal;text-align:left;color:var(--mute)">${b}</td></tr>`}));
 
-const scale=[['Widget CTR (pVi-days ÷ DAU)','1.38%'],['Property visitors (pVi user-days)','5,26,538'],['Property orders','3,316'],['Property GMV','₹6,19,865'],['Property AOV','₹187'],['Property O/DAU (NSM)','0.0087%'],['Share of test Mall orders','1.19%']];
-$('scale').innerHTML=scale.map(([n,v])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div></div>`).join('');
+ tbl('pvi',['Cohort','pVi/DAU (widget CTR)','V/pVi','O/V','Mall O/pVi (anywhere)','Property orders','pO/pVi (inside property)'],[`<tr><td>Test · entry widget above PF</td><td>${pc(T.pvi/T.dau*100)}</td><td>${f(T.pv/T.pvi,1)}</td><td>${pc(T.po/T.pv*100,4)}</td><td>${pc(T.pvimo/T.pvi*100)}</td><td>${f(T.po)}</td><td>${pc(T.po/T.pvi*100)}</td></tr>`]);
 
-const pf=[['pVi/DAU · widget CTR','1.38%'],['V/pVi · views per visitor','47.0'],['C/V','1.65%'],['O/C','0.81%'],['O/V','0.0134%'],['pO/pVi · orders per visitor (inside property)','0.63%']];
-$('pfun').innerHTML=pf.map(([n,v])=>`<div><small>${n}</small><b>${v}</b></div>`).join('');
+ const plat=[['GMV/DAU',a=>a.g/a.dau,v=>'₹'+f(v,2)],['O/DAU',a=>a.o/a.dau*100,v=>pc(v,3)],['AOV',a=>a.g/a.o,v=>'₹'+f(v,1)]];
+ tbl('plat',['','Control','Test','Lift'],plat.map(([n,fn,fm])=>{const c=fn(C),t=fn(T),l=(t/c-1)*100;return `<tr><td>${n}</td><td>${fm(c)}</td><td>${fm(t)}</td><td class="${cls(l)}"><b>${lf(l)}</b></td></tr>`}));
 
-const wid=[['Headliners',12.0988,8.98,2.0748,0.6461,0.0134,0.1109,584,0],['ASP stores (all)',7.7267,62.46,1.6987,0.8525,0.0145,0.0699,368,0],['Under 109 store',5.0059,43.72,1.7580,0.9083,0.0160,0.0349,184,1],['Under 129 store',3.2733,45.93,1.5825,0.7503,0.0119,0.0179,94,1],['Under 149 store',2.6534,42.76,1.7382,0.8668,0.0151,0.0171,90,1],['Cat-Nav',12.5106,36.60,2.4112,0.7929,0.0191,0.0876,461,0],['Feed',22.9898,32.99,1.4104,0.8739,0.0123,0.3614,1903,0]];
-tbl('wid',['Widget','Widget CTR','V/pVi','C/V','O/C','O/V','pO/pVi','Orders'],wid.map(w=>`<tr><td class="${w[8]?'ind':''}">${w[0]}</td><td>${pc(w[1],1)}</td><td>${f(w[2],1)}</td><td>${pc(w[3])}</td><td>${pc(w[4])}</td><td>${pc(w[5],4)}</td><td>${pc(w[6])}</td><td>${f(w[7])}</td></tr>`));
+ const mall=[['Mall Vi/DAU',a=>a.vi/a.dau*100,v=>pc(v,2)],['V/Vi',a=>a.mcv/a.vi,v=>f(v,1)],['C/V',a=>a.mcl/a.mcv*100,v=>pc(v,2)],['O/C',a=>a.mo/a.mcl*100,v=>pc(v,2)],['O/V',a=>a.mo/a.mcv*100,v=>pc(v,4)],['O/Vi',a=>a.mo/a.vi*100,v=>pc(v,2)],['Mall O/DAU',a=>a.mo/a.dau*100,v=>pc(v,3)],['Mall GMV/DAU',a=>a.mg/a.dau,v=>'₹'+f(v,2)],['Mall AOV',a=>a.mg/a.mo,v=>'₹'+f(v,0)]];
+ const ml=mall.map(([,fn])=>(fn(T)/fn(C)-1)*100);
+ $('mallnote').textContent=`Mall catalogs, all origins: from users who viewed any Mall catalog to Mall orders. Test views per Mall viewer are ${lf(ml[1])}; conversion per view is ${lf(ml[4])}.`;
+ $('mall').innerHTML='<thead><tr><th>Cohort</th>'+mall.map(m=>`<th>${m[0]}</th>`).join('')+'</tr></thead><tbody>'
+  +'<tr class="lift"><td>Test vs control</td>'+ml.map(l=>`<td class="${cls(l)}">${lf(l)}</td>`).join('')+'</tr>'
+  +'<tr class="ctl"><td>Control</td>'+mall.map(([,fn,fm])=>`<td>${fm(fn(C))}</td>`).join('')+'</tr>'
+  +'<tr><td>Test</td>'+mall.map(([,fn,fm])=>`<td>${fm(fn(T))}</td>`).join('')+'</tr></tbody>';
 
-const door=[['Main landing page',50.7449,0.4648],['Face wash tile',22.3653,0.6691],['Perfume tile',15.5803,1.1629],['Makeup tile (F+O)',7.8463,0.2929],['Bath & body tile (male)',1.7773,0.4702],['Category page via Cat-Nav',1.6833,0.6544]];
-tbl('door',['Door','% of pVi','pO/pVi'],door.map(d=>`<tr><td>${d[0]}</td><td><span class="share" style="width:${d[1]*1.2}px"></span>${pc(d[1],1)}</td><td>${pc(d[2])}</td></tr>`));
+ const scale=[['Widget CTR (pVi-days ÷ DAU)',pc(T.pvi/T.dau*100)],['Property visitors (pVi user-days)',f(T.pvi)],['Property orders',f(T.po)],['Property GMV','₹'+f(T.pg)],['Property AOV','₹'+f(T.pg/T.po)],['Property O/DAU (NSM)',pc(T.po/T.dau*100,4)],['Share of test Mall orders',pc(T.po/T.mo*100)]];
+ $('scale').innerHTML=scale.map(([n,v])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div></div>`).join('');
 
-const wh=[['Inside the property',3219],['BO-eligible catalog, bought outside the property',4477],['Mall catalog not in Brand Offers',11158],['Non-Mall catalog, in a cluster Brand Offers covers',30085],['Non-Mall catalog, in a cluster Brand Offers doesn\'t cover',88918]];
-const wt=wh.reduce((a,b)=>a+b[1],0);
-tbl('where',['What they bought','Orders','Share'],wh.map(w=>`<tr><td>${w[0]}</td><td>${f(w[1])}</td><td>${pc(w[1]/wt*100,1)}</td></tr>`));
+ $('pfnote').textContent=`pVi/DAU → V/pVi → C/V → O/C. Every order in this funnel is placed inside the property. Property visitors also place Mall orders elsewhere in the app: ${pc(T.pvimo/T.pvi*100)} Mall orders per pVi, against ${pc(T.po/T.pvi*100)} inside the property.`;
+ const pf=[['pVi/DAU · widget CTR',pc(T.pvi/T.dau*100)],['V/pVi · views per visitor',f(T.pv/T.pvi,1)],['C/V',pc(T.pcl/T.pv*100)],['O/C',pc(T.po/T.pcl*100)],['O/V',pc(T.po/T.pv*100,4)],['pO/pVi · orders per visitor (inside property)',pc(T.po/T.pvi*100)]];
+ $('pfun').innerHTML=pf.map(([n,v])=>`<div><small>${n}</small><b>${v}</b></div>`).join('');
 
-const price=[['Under 100',12741,12860,517],['100-199',89639,90426,1223],['200-299',86260,89810,1339],['300-499',60750,61260,215],['500+',23647,23334,22]];
-tbl('price',['Price bucket','Control orders','Test orders','Lift','Property orders'],price.map(p=>{const l=(p[2]/p[1]-1)*100;return `<tr><td>${p[0]}</td><td>${f(p[1])}</td><td>${f(p[2])}</td><td class="${cls(l)}"><b>${lf(l)}</b></td><td>${f(p[3])}</td></tr>`}));
+ const s2={};D2.filter(r=>days.includes(r[0])).forEach(r=>{const a=s2[r[1]]||(s2[r[1]]=[0,0,0,0,0]);for(let i=0;i<5;i++)a[i]+=r[i+2];});
+ const P=T.pvi;
+ const wl=[['Headliners','H',1,0],['ASP stores (all)','S',0,0],['Under 109 store','S109',0,1],['Under 129 store','S129',0,1],['Under 149 store','S149',0,1],['Cat-Nav','CN',0,0],['Feed','F',1,0]];
+ tbl('wid',['Widget','Widget CTR','V/pVi','C/V','O/C','O/V','pO/pVi','Orders'],wl.map(([n,k,clk,ind])=>{const a=s2[k];const ctr=(clk?a[1]:a[0])/P*100;return `<tr><td class="${ind?'ind':''}">${n}</td><td>${pc(ctr,1)}</td><td>${f(a[2]/a[0],1)}</td><td>${pc(a[3]/a[2]*100)}</td><td>${pc(a[4]/a[3]*100)}</td><td>${pc(a[4]/a[2]*100,4)}</td><td>${pc(a[4]/P*100)}</td><td>${f(a[4])}</td></tr>`}));
 
-const cl=[['perfumes/deo',35630,37307],['face wash',29624,32068],['baby diapers',17858,17486],['baby care',14612,14630],['face cream',13899,13999],['bath & body',13271,13297],['Cluster not tagged',12429,12694],['lips-makeup',12228,12262],['face care',10114,10208],['faces-makeup',9637,9715],['body lotions',9566,9630],['sunscreen',8947,8991],['shampoo',8944,9085],['hair care',8426,8380],['feminine hygiene',7436,7523]].map(c=>[c[0],(c[2]/c[1]-1)*100]).sort((a,b)=>b[1]-a[1]);
-const mx=Math.max(...cl.map(c=>Math.abs(c[1]))),neg=Math.max(0,-Math.min(...cl.map(c=>c[1]))),z=neg/(mx+neg)*100;
-$('clus').innerHTML=cl.map(([n,l])=>{const w=Math.abs(l)/(mx+neg)*100;return `<div class="br"><span>${n}</span><span class="trk"><span class="axis" style="left:${z}%"></span><i class="${l<0?'neg':''}" style="left:${l<0?z-w:z}%;width:${w}%"></i></span><span class="v ${cls(l)}">${lf(l)}</span></div>`}).join('');
+ const dr=[['Main landing page','D1'],['Face wash tile','D2'],['Perfume tile','D3'],['Makeup tile (F+O)','D4'],['Bath & body tile (male)','D5'],['Category page via Cat-Nav','D6']];
+ tbl('door',['Door','% of pVi','pO/pVi'],dr.map(([n,k])=>{const a=s2[k],s=a[0]/P*100;return `<tr><td>${n}</td><td><span class="share" style="width:${s*1.2}px"></span>${pc(s,1)}</td><td>${pc(a[4]/a[0]*100)}</td></tr>`}));
 
-const sel=[['Eligible catalogs','4,518','Added 226 · dropped 359 vs 14 Dec'],['Mall OC','23.69%','27,619 orders on eligible catalogs'],['Plat OC','1.32%','Share of all platform orders, experiment users'],['Eligible catalogs that sold at least one order','46.3%','2,093 catalogs sold on 15 Dec; the rest got no order that day']];
-$('sel').innerHTML=sel.map(([n,v,c])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div><div class="cmp">${c}</div></div>`).join('');
+ const D3w=D3.filter(r=>days.includes(r[0]));
+ const sum=(s,l,c,i)=>D3w.filter(r=>r[1]===s&&r[2]===l&&r[3]===c).reduce((a,r)=>a+r[i],0);
+ const wn=[['Inside the property','1'],['BO-eligible catalog, bought outside the property','2'],['Mall catalog not in Brand Offers','3'],['Non-Mall catalog, in a cluster Brand Offers covers','4'],["Non-Mall catalog, in a cluster Brand Offers doesn't cover",'5']].map(([n,k])=>[n,sum('W',k,'test',4)]);
+ const wt=wn.reduce((a,b)=>a+b[1],0);
+ tbl('where',['What they bought','Orders','Share'],wn.map(x=>`<tr><td>${x[0]}</td><td>${f(x[1])}</td><td>${pc(x[1]/wt*100,1)}</td></tr>`));
 
-const dod=[['2026-12-11',4711,null,null,23214,24.24,1.439],['2026-12-12',4930,598,379,25627,26.04,1.520],['2026-12-13',4853,173,250,30384,24.58,1.411],['2026-12-14',4651,186,388,26283,22.59,1.215],['2026-12-15',4518,226,359,27619,23.69,1.320]];
-tbl('dod',['Date','Eligible','Added','Dropped','Net','Orders on eligible','Mall OC','Plat OC'],dod.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${d[2]==null?'--':f(d[2])}</td><td>${d[3]==null?'--':f(d[3])}</td><td>${d[2]==null?'--':(d[2]-d[3]>0?'+':'')+f(d[2]-d[3])}</td><td>${f(d[4])}</td><td>${pc(d[5],1)}</td><td>${pc(d[6])}</td></tr>`));
+ tbl('price',['Price bucket','Control orders','Test orders','Lift','Property orders'],[['Under 100','1'],['100-199','2'],['200-299','3'],['300-499','4'],['500+','5']].map(([n,k])=>{const c=sum('P',k,'control',4),t=sum('P',k,'test',4),l=(t/c-1)*100;return `<tr><td>${n}</td><td>${f(c)}</td><td>${f(t)}</td><td class="${cls(l)}"><b>${lf(l)}</b></td><td>${f(sum('P',k,'test',5))}</td></tr>`}));
 
-const sc=[['perfumes/deo',9390,747,14782,3469],['face wash',3824,399,12731,3350],['baby care',2538,254,6342,2798],['bath & body',2721,216,5589,2363],['face cream',3720,192,5967,1818],['baby diapers',2493,90,8420,1658],['body lotions',1586,202,4169,1461],['oral care',664,18,3221,1141],['shampoo',3003,266,3684,1013],['lips-makeup',4692,178,4802,827],['face care',3773,286,4093,771],['faces-makeup',4177,232,3930,729],['serums',1315,114,3053,645],['hair care',2776,102,3415,566],['sunscreen',1519,156,3827,546],['dry fruits & seeds',859,67,1301,471],['hair oil',1266,102,2127,458],['Cluster not tagged',54271,118,5415,456],['tea',240,27,709,427],['female hair removal',709,55,1944,393]];
-tbl('sclus',['Product cluster','Mall catalogs','Eligible catalogs','Mall orders','Orders on eligible','Eligible share'],sc.map(s=>`<tr><td>${s[0]}</td><td>${f(s[1])}</td><td>${f(s[2])}</td><td>${f(s[3])}</td><td>${f(s[4])}</td><td>${pc(s[4]/s[3]*100,1)}</td></tr>`));
+ const cn=[...new Set(D3.filter(r=>r[1]==='C').map(r=>r[2]))];
+ const cl=cn.map(n=>[n,(sum('C',n,'test',4)/sum('C',n,'control',4)-1)*100]).sort((a,b)=>b[1]-a[1]);
+ const mx=Math.max(...cl.map(c=>Math.abs(c[1]))),neg=Math.max(0,-Math.min(...cl.map(c=>c[1]))),z=neg/(mx+neg)*100;
+ $('clus').innerHTML=cl.map(([n,l])=>{const w2=Math.abs(l)/(mx+neg)*100;return `<div class="br"><span>${esc(n)}</span><span class="trk"><span class="axis" style="left:${z}%"></span><i class="${l<0?'neg':''}" style="left:${l<0?z-w2:z}%;width:${w2}%"></i></span><span class="v ${cls(l)}">${lf(l)}</span></div>`}).join('');
 
-const fd=[['Catalogs viewed in the property','17,233',''],['Viewed catalogs that got an order','3.4%','587 catalogs'],['Property orders from the top 20 catalogs','40.5%','1,343 of 3,316'],['Property orders on headliner catalogs','32.8%','152 headliner catalogs']];
-$('found').innerHTML=fd.map(([n,v,c])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div><div class="cmp">${c}</div></div>`).join('');
+ const F=FOUND[w];
+ const fd=[['Catalogs viewed in the property',f(F[0]),''],['Viewed catalogs that got an order',pc(F[1]/F[0]*100,1),f(F[1])+' catalogs'],['Property orders from the top 20 catalogs',pc(F[3]/F[2]*100,1),f(F[3])+' of '+f(F[2])],['Property orders on headliner catalogs',pc(F[5]/F[2]*100,1),f(F[4])+' headliner catalogs']];
+ $('found').innerHTML=fd.map(([n,v,c])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div><div class="cmp">${c}</div></div>`).join('');
+}
 
-const svg=$('oc');
-const draw=()=>{const W=svg.clientWidth||600,H=240,L=44,R=40,T=24,B=30,lo=20,hi=28;
- const x=i=>L+i*(W-L-R)/(dod.length-1),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
- let g='';for(let v=lo;v<=hi;v+=2){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`}
- const pts=dod.map((d,i)=>`${x(i)},${y(d[5])}`).join(' ');
- g+=`<polyline points="${pts}" fill="none" stroke="var(--bar)" stroke-width="2.5"/>`;
- dod.forEach((d,i)=>{g+=`<circle cx="${x(i)}" cy="${y(d[5])}" r="4" fill="var(--bar)"/><text x="${x(i)}" y="${y(d[5])-10}" text-anchor="middle" style="fill:var(--ink)">${f(d[5],1)}%</text><text x="${x(i)}" y="${H-8}" text-anchor="middle">${+d[0].slice(8)} Dec</text>`});
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;};
-const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+// static blocks: selection
+{
+ const l=SEL[SEL.length-1];
+ const sel=[['Eligible catalogs',f(l[1]),`Added ${f(l[2])} · dropped ${f(l[3])} vs 18 Dec`],['Mall OC',pc(l[4]/l[6]*100),f(l[4])+' Mall orders on eligible catalogs'],['Plat OC',pc(l[5]/l[7]*100),'Share of all platform orders, experiment users'],['Eligible catalogs that sold at least one order',pc(l[8]/l[1]*100,1),f(l[8])+' catalogs sold on 19 Dec; the rest got no order that day']];
+ $('sel').innerHTML=sel.map(([n,v,c])=>`<div class="tile"><div class="tl">${n}</div><div class="big">${v}</div><div class="cmp">${c}</div></div>`).join('');
+ tbl('dod',['Date','Eligible','Added','Dropped','Net','Mall orders on eligible','Mall OC','Plat OC'],SEL.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${d[2]==null?'--':f(d[2])}</td><td>${d[3]==null?'--':f(d[3])}</td><td>${d[2]==null?'--':(d[2]-d[3]>0?'+':'')+f(d[2]-d[3])}</td><td>${f(d[4])}</td><td>${pc(d[4]/d[6]*100,1)}</td><td>${pc(d[5]/d[7]*100)}</td></tr>`));
+ tbl('sclus',['Product cluster','Mall catalogs','Eligible catalogs','Mall orders','Mall orders on eligible','Eligible share'],SC.map(s=>`<tr><td>${esc(s[0])}</td><td>${f(s[1])}</td><td>${f(s[2])}</td><td>${f(s[3])}</td><td>${f(s[4])}</td><td>${pc(s[4]/s[3]*100,1)}</td></tr>`));
+}
+
+// charts: x by day index with a gap between 15 and 18 Dec
+function chart(svg,series,fmt){
+ const W=svg.clientWidth||600,H=220,L=50,R=14,T=16,B=30;
+ const all=series.flatMap(s=>s.v),lo0=Math.min(...all),hi0=Math.max(...all),pad=(hi0-lo0)*0.15||0.01,lo=lo0-pad,hi=hi0+pad;
+ const slots=DAYS.length+1,xi=i=>i<5?i:i+1,x=i=>L+xi(i)*(W-L-R)/(slots-1),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ let g='';for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+ const gx=L+5*(W-L-R)/(slots-1);g+=`<line x1="${gx}" x2="${gx}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+ series.forEach(s=>{[[0,5],[5,DAYS.length]].forEach(([a,b])=>{g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.v.slice(a,b).map((v,j)=>x(a+j)+','+y(v)).join(' ')}"/>`});s.v.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${s.c}"/>`})});
+ DAYS.forEach((d,i)=>{if(W>260||i%2===0||i===DAYS.length-1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${+d.slice(8)}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const series=fn=>[{c:'var(--ctl)',v:DAYS.map(d=>fn(day(d,'control')))},{c:'var(--bar)',v:DAYS.map(d=>fn(day(d,'test')))}];
+const pfmt=d=>v=>f(v,d)+'%';
+const charts=[['chG',series(a=>a.mg/a.g*100),pfmt(2)],['chN',series(a=>a.nm/a.np*100),pfmt(2)],['chO',series(a=>a.mo/a.dau*100),pfmt(2)],['oc',[{c:'var(--bar)',v:SEL.map(s=>s[4]/s[6]*100)}],pfmt(0)]];
+const drawAll=()=>charts.forEach(([id,s,fm])=>chart($(id),s,fm));
+const ro=new ResizeObserver(drawAll);charts.forEach(([id])=>ro.observe($(id)));
+
+let cur='w2';try{const s=localStorage.getItem('e31195win');if(s&&WIN[s])cur=s;}catch(e){}
+['w1','w2'].forEach(k=>$(k).addEventListener('click',()=>{cur=k;try{localStorage.setItem('e31195win',k)}catch(e){}render(k);}));
+render(cur);drawAll();
 }
 </script>
 </body>
